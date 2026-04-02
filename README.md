@@ -26,7 +26,7 @@ A simple **Task Manager** web application built with **Django** and **PostgreSQL
 | Server | Gunicorn |
 | Static Files | WhiteNoise |
 | CI/CD | GitHub Actions + Railway |
-| Styling | Custom CSS (dark theme) |
+| Styling | Tailwind css |
 
 ## Database Schema
 
