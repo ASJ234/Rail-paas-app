@@ -2,35 +2,41 @@
 {% block title %}TaskFlow – {{ action }} Task{% endblock %}
 
 {% block content %}
-<div class="form-page">
-    <div class="form-header">
-        <a href="{% url 'task_list' %}" class="back-link" id="back-to-list">← Back to Dashboard</a>
-        <h1 class="page-title">{{ action }} Task</h1>
+<div class="max-w-2xl mx-auto px-4 py-6">
+    <div class="mb-6">
+        <a href="{% url 'task_list' %}" id="back-to-list" class="inline-flex items-center text-sm text-gray-600 hover:text-indigo-700 transition">
+            ← Back to Dashboard
+        </a>
+        <h1 class="mt-2 text-2xl font-bold tracking-tight text-gray-900">{{ action }} Task</h1>
     </div>
 
-    <div class="form-card">
+    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
         <form method="post" id="task-form">
             {% csrf_token %}
 
             {% for field in form %}
-            <div class="form-group">
-                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+            <div class="mb-5">
+                <label for="{{ field.id_for_label }}" class="block text-xs font-semibold uppercase tracking-wide text-gray-600 mb-2">
+                    {{ field.label }}
+                </label>
                 {{ field }}
                 {% if field.errors %}
-                <div class="form-error">
+                <div class="mt-2 text-sm text-red-600" role="alert">
                     {% for error in field.errors %}
-                    <span>{{ error }}</span>
+                    <span class="block">{{ error }}</span>
                     {% endfor %}
                 </div>
                 {% endif %}
             </div>
             {% endfor %}
 
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary" id="btn-submit-task">
+            <div class="flex gap-3 pt-2">
+                <button type="submit" id="btn-submit-task" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">
                     {{ action }} Task
                 </button>
-                <a href="{% url 'task_list' %}" class="btn btn-outline" id="btn-cancel">Cancel</a>
+                <a href="{% url 'task_list' %}" id="btn-cancel" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition">
+                    Cancel
+                </a>
             </div>
         </form>
     </div>

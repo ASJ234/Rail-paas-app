@@ -2,78 +2,94 @@
 {% block title %}TaskFlow – Dashboard{% endblock %}
 
 {% block content %}
-<div class="dashboard-header">
+<div class="flex items-end justify-between flex-wrap gap-4 mb-8">
     <div>
-        <h1 class="page-title">Dashboard</h1>
-        <p class="page-subtitle">Manage your tasks efficiently</p>
+        <h1 class="text-3xl font-bold tracking-tight text-gray-900">Dashboard</h1>
+        <p class="text-sm text-gray-600 mt-1">Manage your tasks efficiently</p>
     </div>
-    <a href="{% url 'task_create' %}" class="btn btn-primary" id="btn-create-task">
-        <span class="btn-icon">+</span> New Task
+    <a href="{% url 'task_create' %}" id="btn-create-task" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">
+        <span aria-hidden="true" class="text-lg leading-none">+</span> New Task
     </a>
 </div>
 
 <!-- Stats Cards -->
-<div class="stats-grid">
-    <div class="stat-card stat-total" id="stat-total">
-        <div class="stat-number">{{ stats.total }}</div>
-        <div class="stat-label">Total Tasks</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm" id="stat-total">
+        <div class="stat-number text-3xl font-bold text-indigo-600">{{ stats.total }}</div>
+        <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 mt-1">Total Tasks</div>
     </div>
-    <div class="stat-card stat-pending" id="stat-pending">
-        <div class="stat-number">{{ stats.pending }}</div>
-        <div class="stat-label">Pending</div>
+    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm" id="stat-pending">
+        <div class="stat-number text-3xl font-bold text-amber-600">{{ stats.pending }}</div>
+        <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 mt-1">Pending</div>
     </div>
-    <div class="stat-card stat-progress" id="stat-in-progress">
-        <div class="stat-number">{{ stats.in_progress }}</div>
-        <div class="stat-label">In Progress</div>
+    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm" id="stat-in-progress">
+        <div class="stat-number text-3xl font-bold text-sky-600">{{ stats.in_progress }}</div>
+        <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 mt-1">In Progress</div>
     </div>
-    <div class="stat-card stat-completed" id="stat-completed">
-        <div class="stat-number">{{ stats.completed }}</div>
-        <div class="stat-label">Completed</div>
+    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm" id="stat-completed">
+        <div class="stat-number text-3xl font-bold text-emerald-600">{{ stats.completed }}</div>
+        <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 mt-1">Completed</div>
     </div>
 </div>
 
 <!-- Filters -->
-<div class="filters-bar" id="filters-bar">
-    <span class="filter-label">Filter:</span>
-    <a href="{% url 'task_list' %}" class="filter-chip {% if not current_status and not current_priority %}active{% endif %}">All</a>
-    <a href="?status=pending" class="filter-chip {% if current_status == 'pending' %}active{% endif %}">Pending</a>
-    <a href="?status=in_progress" class="filter-chip {% if current_status == 'in_progress' %}active{% endif %}">In Progress</a>
-    <a href="?status=completed" class="filter-chip {% if current_status == 'completed' %}active{% endif %}">Completed</a>
-    <span class="filter-divider">|</span>
-    <a href="?priority=high" class="filter-chip filter-high {% if current_priority == 'high' %}active{% endif %}">High Priority</a>
-    <a href="?priority=medium" class="filter-chip filter-medium {% if current_priority == 'medium' %}active{% endif %}">Medium</a>
-    <a href="?priority=low" class="filter-chip filter-low {% if current_priority == 'low' %}active{% endif %}">Low</a>
+<div class="flex flex-wrap items-center gap-2 mb-6 px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl" id="filters-bar">
+    <span class="text-xs font-semibold uppercase tracking-wide text-gray-600 mr-1">Filter:</span>
+    <a href="{% url 'task_list' %}" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition
+        {% if not current_status and not current_priority %}bg-indigo-600 text-white border-indigo-600{% else %}bg-white text-gray-700 border-gray-200 hover:bg-gray-100{% endif %}">All</a>
+    <a href="?status=pending" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition
+        {% if current_status == 'pending' %}bg-indigo-600 text-white border-indigo-600{% else %}bg-white text-gray-700 border-gray-200 hover:bg-gray-100{% endif %}">Pending</a>
+    <a href="?status=in_progress" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition
+        {% if current_status == 'in_progress' %}bg-indigo-600 text-white border-indigo-600{% else %}bg-white text-gray-700 border-gray-200 hover:bg-gray-100{% endif %}">In Progress</a>
+    <a href="?status=completed" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition
+        {% if current_status == 'completed' %}bg-indigo-600 text-white border-indigo-600{% else %}bg-white text-gray-700 border-gray-200 hover:bg-gray-100{% endif %}">Completed</a>
+    <span class="text-gray-300 px-1">|</span>
+    <a href="?priority=high" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition
+        {% if current_priority == 'high' %}bg-indigo-600 text-white border-indigo-600{% else %}bg-white text-gray-700 border-gray-200 hover:bg-gray-100{% endif %}">High Priority</a>
+    <a href="?priority=medium" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition
+        {% if current_priority == 'medium' %}bg-indigo-600 text-white border-indigo-600{% else %}bg-white text-gray-700 border-gray-200 hover:bg-gray-100{% endif %}">Medium</a>
+    <a href="?priority=low" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition
+        {% if current_priority == 'low' %}bg-indigo-600 text-white border-indigo-600{% else %}bg-white text-gray-700 border-gray-200 hover:bg-gray-100{% endif %}">Low</a>
 </div>
 
 <!-- Task List -->
 {% if tasks %}
-<div class="task-grid">
+<div class="task-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
     {% for task in tasks %}
-    <div class="task-card" id="task-card-{{ task.id }}" data-status="{{ task.status }}" data-priority="{{ task.priority }}">
-        <div class="task-card-header">
-            <span class="priority-badge priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
-            <span class="status-badge status-{{ task.status }}">{{ task.get_status_display }}</span>
+    <div class="task-card bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition flex flex-col gap-3" id="task-card-{{ task.id }}" data-status="{{ task.status }}" data-priority="{{ task.priority }}">
+        <div class="task-card-header flex items-center justify-between gap-3">
+            <span class="priority-badge inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wide border
+                {% if task.priority == 'high' %}bg-red-50 text-red-700 border-red-200{% elif task.priority == 'medium' %}bg-amber-50 text-amber-700 border-amber-200{% else %}bg-emerald-50 text-emerald-700 border-emerald-200{% endif %}">
+                {{ task.get_priority_display }}
+            </span>
+            <span class="status-badge inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wide border
+                {% if task.status == 'pending' %}bg-amber-50 text-amber-700 border-amber-200{% elif task.status == 'in_progress' %}bg-sky-50 text-sky-700 border-sky-200{% else %}bg-emerald-50 text-emerald-700 border-emerald-200{% endif %}">
+                {{ task.get_status_display }}
+            </span>
         </div>
-        <h3 class="task-title">{{ task.title }}</h3>
+
+        <h3 class="task-title text-lg font-semibold text-gray-900 leading-snug">{{ task.title }}</h3>
         {% if task.description %}
-        <p class="task-description">{{ task.description|truncatewords:20 }}</p>
+        <p class="task-description text-sm text-gray-600 leading-relaxed">{{ task.description|truncatewords:20 }}</p>
         {% endif %}
-        <div class="task-meta">
-            <span class="task-date">{{ task.created_at|date:"M d, Y" }}</span>
+
+        <div class="task-meta mt-auto pt-2">
+            <span class="task-date text-xs text-gray-500">{{ task.created_at|date:"M d, Y" }}</span>
         </div>
-        <div class="task-actions">
-            <a href="{% url 'task_update' task.pk %}" class="btn btn-sm btn-outline" id="btn-edit-{{ task.id }}">Edit</a>
-            <a href="{% url 'task_delete' task.pk %}" class="btn btn-sm btn-danger" id="btn-delete-{{ task.id }}">Delete</a>
+
+        <div class="task-actions flex gap-2 pt-3 border-t border-gray-200">
+            <a href="{% url 'task_update' task.pk %}" class="btn btn-sm inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-sm font-semibold border border-gray-300 text-gray-700 hover:bg-gray-50 transition" id="btn-edit-{{ task.id }}">Edit</a>
+            <a href="{% url 'task_delete' task.pk %}" class="btn btn-sm inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-sm font-semibold border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition" id="btn-delete-{{ task.id }}">Delete</a>
         </div>
     </div>
     {% endfor %}
 </div>
 {% else %}
-<div class="empty-state" id="empty-state">
-    <div class="empty-icon">📋</div>
-    <h2>No tasks yet</h2>
-    <p>Create your first task to get started!</p>
-    <a href="{% url 'task_create' %}" class="btn btn-primary">+ Create Task</a>
+<div class="empty-state text-center py-12" id="empty-state">
+    <div class="empty-icon text-5xl opacity-60 mb-3">📋</div>
+    <h2 class="text-xl font-semibold text-gray-900 mb-2">No tasks yet</h2>
+    <p class="text-sm text-gray-600 mb-6">Create your first task to get started!</p>
+    <a href="{% url 'task_create' %}" class="btn btn-primary inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">+ Create Task</a>
 </div>
 {% endif %}
 {% endblock %}
