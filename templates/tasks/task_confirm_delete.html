@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}TaskFlow – Delete Task{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="form-header">
+        <a href="{% url 'task_list' %}" class="back-link" id="back-to-list">← Back to Dashboard</a>
+        <h1 class="page-title">Delete Task</h1>
+    </div>
+
+    <div class="form-card delete-card">
+        <div class="delete-warning">
+            <span class="delete-icon">⚠️</span>
+            <h2>Are you sure?</h2>
+            <p>You are about to delete the task:</p>
+            <div class="delete-task-preview">
+                <strong>{{ task.title }}</strong>
+                <span class="status-badge status-{{ task.status }}">{{ task.get_status_display }}</span>
+            </div>
+            <p class="delete-note">This action cannot be undone.</p>
+        </div>
+
+        <form method="post" id="delete-form">
+            {% csrf_token %}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger" id="btn-confirm-delete">Yes, Delete</button>
+                <a href="{% url 'task_list' %}" class="btn btn-outline" id="btn-cancel-delete">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

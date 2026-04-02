@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}TaskFlow – Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Manage your tasks efficiently</p>
+    </div>
+    <a href="{% url 'task_create' %}" class="btn btn-primary" id="btn-create-task">
+        <span class="btn-icon">+</span> New Task
+    </a>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card stat-total" id="stat-total">
+        <div class="stat-number">{{ stats.total }}</div>
+        <div class="stat-label">Total Tasks</div>
+    </div>
+    <div class="stat-card stat-pending" id="stat-pending">
+        <div class="stat-number">{{ stats.pending }}</div>
+        <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-card stat-progress" id="stat-in-progress">
+        <div class="stat-number">{{ stats.in_progress }}</div>
+        <div class="stat-label">In Progress</div>
+    </div>
+    <div class="stat-card stat-completed" id="stat-completed">
+        <div class="stat-number">{{ stats.completed }}</div>
+        <div class="stat-label">Completed</div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="filters-bar" id="filters-bar">
+    <span class="filter-label">Filter:</span>
+    <a href="{% url 'task_list' %}" class="filter-chip {% if not current_status and not current_priority %}active{% endif %}">All</a>
+    <a href="?status=pending" class="filter-chip {% if current_status == 'pending' %}active{% endif %}">Pending</a>
+    <a href="?status=in_progress" class="filter-chip {% if current_status == 'in_progress' %}active{% endif %}">In Progress</a>
+    <a href="?status=completed" class="filter-chip {% if current_status == 'completed' %}active{% endif %}">Completed</a>
+    <span class="filter-divider">|</span>
+    <a href="?priority=high" class="filter-chip filter-high {% if current_priority == 'high' %}active{% endif %}">High Priority</a>
+    <a href="?priority=medium" class="filter-chip filter-medium {% if current_priority == 'medium' %}active{% endif %}">Medium</a>
+    <a href="?priority=low" class="filter-chip filter-low {% if current_priority == 'low' %}active{% endif %}">Low</a>
+</div>
+
+<!-- Task List -->
+{% if tasks %}
+<div class="task-grid">
+    {% for task in tasks %}
+    <div class="task-card" id="task-card-{{ task.id }}" data-status="{{ task.status }}" data-priority="{{ task.priority }}">
+        <div class="task-card-header">
+            <span class="priority-badge priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
+            <span class="status-badge status-{{ task.status }}">{{ task.get_status_display }}</span>
+        </div>
+        <h3 class="task-title">{{ task.title }}</h3>
+        {% if task.description %}
+        <p class="task-description">{{ task.description|truncatewords:20 }}</p>
+        {% endif %}
+        <div class="task-meta">
+            <span class="task-date">{{ task.created_at|date:"M d, Y" }}</span>
+        </div>
+        <div class="task-actions">
+            <a href="{% url 'task_update' task.pk %}" class="btn btn-sm btn-outline" id="btn-edit-{{ task.id }}">Edit</a>
+            <a href="{% url 'task_delete' task.pk %}" class="btn btn-sm btn-danger" id="btn-delete-{{ task.id }}">Delete</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state" id="empty-state">
+    <div class="empty-icon">📋</div>
+    <h2>No tasks yet</h2>
+    <p>Create your first task to get started!</p>
+    <a href="{% url 'task_create' %}" class="btn btn-primary">+ Create Task</a>
+</div>
+{% endif %}
+{% endblock %}
