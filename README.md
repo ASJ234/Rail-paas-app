@@ -15,7 +15,7 @@ A simple **Task Manager** web application built with **Django** and **PostgreSQL
 - 🗄️ PostgreSQL database integration
 - 🚀 CI/CD with GitHub Actions + Railway auto-deploy
 - 📋 Structured logging for monitoring
-- 🌙 Premium dark-mode UI
+- 🌙 Premium light-mode UI
 
 ## Tech Stack
 
